@@ -1,0 +1,16 @@
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / temporary files
+*.log
+*.tmp
+node_modules/
+
+# Nested empty clone folder (do not push nested .git)
+shahad-portfolio/
+
+# Local private documents inside Add Projects (keep folder structure)
+Add Projects/Documents & References/*
+!Add Projects/Documents & References/.gitkeep

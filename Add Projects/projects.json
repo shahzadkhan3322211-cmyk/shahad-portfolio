@@ -1,0 +1,36 @@
+{
+  "$comment": "Central project registry for D:\\Portfolio\\Add Projects. ONLY entries with status 'Ready' are published on the website. Entries marked 'Draft' are never shown.",
+  "supportedCategories": [
+    "AI Storytelling",
+    "AI UGC Videos",
+    "Product Advertisements",
+    "AI Character Transformation",
+    "Client Projects",
+    "Video Editing",
+    "Cinematic Videos",
+    "Social Media Content",
+    "Audio & Voiceovers",
+    "Other Creative Projects"
+  ],
+  "projects": [
+    {
+      "id": "example-draft-template",
+      "title": "Example Project (Draft Template)",
+      "category": "Product Advertisements",
+      "description": "Replace this text with a short, honest description of what the video shows and how you edited or created it.",
+      "videoFilename": "example-video.mp4",
+      "audioFilename": "",
+      "thumbnailFilename": "example-thumb.webp",
+      "additionalVideos": [],
+      "additionalAudios": [],
+      "aiToolsUsed": ["Higgsfield", "Luma AI"],
+      "projectType": "Personal Sample",
+      "projectUrl": "",
+      "clientName": "",
+      "targetSection": "work",
+      "aspect": "16:9",
+      "duration": "0:30",
+      "status": "Draft"
+    }
+  ]
+}

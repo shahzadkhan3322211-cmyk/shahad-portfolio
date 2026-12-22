@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shahzad — AI Video Creator | Creative Video Editor</title>
+    <meta
+      name="description"
+      content="Portfolio of Shahzad — AI Video Creator and Creative Video Editor featuring organized collections of product advertisements, AI character transformation, animated storytelling, and color grading."
+    />
+    <!-- Restore saved theme immediately before first paint to avoid flicker -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("shahzad-theme");
+          if (saved === "light" || saved === "dark") {
+            document.documentElement.setAttribute("data-theme", saved);
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="assets/opt/profile.webp"
+      imagesrcset="assets/opt/profile-sm.webp 560w, assets/opt/profile.webp 840w"
+      imagesizes="(max-width: 560px) 92vw, 420px"
+      fetchpriority="high"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- Ambient cinematic dark-purple background, orbs, glowing rings & starfield -->
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="ambient-gradient"></div>
+      <div class="ambient-stars ambient-stars--far"></div>
+      <div class="ambient-stars ambient-stars--near"></div>
+      <div class="ambient-orb ambient-orb--1"></div>
+      <div class="ambient-orb ambient-orb--2"></div>
+      <div class="ambient-orb ambient-orb--3"></div>
+      <span class="ambient-ring ambient-ring--1"></span>
+      <span class="ambient-ring ambient-ring--2"></span>
+    </div>
+
+    <!-- Subtle cursor-following glow (fine pointer desktop only) -->
+    <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <header class="site-header" id="site-header">
+      <div class="container">
+        <div class="nav-bar">
+          <a href="#home" class="brand" aria-label="Shahzad — Home">
+            <span class="brand-logo">
+              <img
+                id="brand-logo-img"
+                src="assets/sk-logo.svg"
+                alt="SK Monogram Logo"
+                width="38"
+                height="38"
+              />
+            </span>
+            <span class="brand-text">Shahzad</span>
+          </a>
+
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="#home" class="nav-link is-active">Home</a>
+            <a href="#work" class="nav-link">Work</a>
+            <a href="#tools" class="nav-link">Tools</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#contact" class="nav-link">Contact</a>
+          </nav>
+
+          <div class="nav-actions">
+            <button
+              type="button"
+              class="theme-toggle"
+              id="theme-toggle"
+              aria-label="Switch to light theme"
+              aria-pressed="false"
+              title="Toggle light / dark theme"
+            >
+              <!-- Sun icon (shown in dark theme to switch to light) -->
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2" />
+                <path d="M12 20v2" />
+                <path d="m4.93 4.93 1.41 1.41" />
+                <path d="m17.66 17.66 1.41 1.41" />
+                <path d="M2 12h2" />
+                <path d="M20 12h2" />
+                <path d="m6.34 17.66-1.41 1.41" />
+                <path d="m19.07 4.93-1.41 1.41" />
+              </svg>
+              <!-- Moon icon (shown in light theme to switch to dark) -->
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+              </svg>
+            </button>
+
+            <a href="#contact" class="split-cta split-cta--sm nav-cta">
+              <span class="split-cta__label">Contact Me</span>
+              <span class="split-cta__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14" />
+                  <path d="m13 5 7 7-7 7" />
+                </svg>
+              </span>
+            </a>
+
+            <button
+              type="button"
+              class="menu-toggle"
+              id="menu-toggle"
+              aria-label="Toggle menu"
+              aria-expanded="false"
+              aria-controls="mobile-menu"
+            >
+              <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 7h16" />
+                <path d="M4 12h16" />
+                <path d="M4 17h16" />
+              </svg>
+              <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+          <a href="#home" class="is-active">Home</a>
+          <a href="#work">Work</a>
+          <a href="#tools">Tools</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero" id="home">
+        <div class="hero-grid-pattern" aria-hidden="true"></div>
+
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-content">
+              <span class="eyebrow hero-enter" style="--d: 0ms">
+                <svg class="eyebrow-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2l2.1 6.4L20.8 7l-4.2 5 4.2 5-6.7-1.4L12 22l-2.1-6.4L3.2 17l4.2-5-4.2-5 6.7 1.4Z" />
+                </svg>
+                Creative Portfolio
+              </span>
+
+              <h1 class="hero-heading hero-enter" id="hero-heading" style="--d: 70ms">
+                <span class="hero-greeting-part">Hi, I'm</span>
+                <span class="hero-name-accent">Shahzad.</span>
+              </h1>
+              <p class="hero-role hero-enter" id="hero-role" style="--d: 140ms">
+                AI Video Creator | Creative Video Editor
+              </p>
+              <p class="hero-intro hero-enter" id="hero-intro" style="--d: 210ms">
+                I create engaging visual content using AI-powered tools, combining
+                product advertising, creative storytelling, and video editing to
+                bring ideas to life.
+              </p>
+
+              <div class="hero-buttons hero-enter" style="--d: 280ms">
+                <a href="#work" class="split-cta">
+                  <span class="split-cta__label">Explore My Work</span>
+                  <span class="split-cta__arrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 12h14" />
+                      <path d="m13 5 7 7-7 7" />
+                    </svg>
+                  </span>
+                </a>
+                <a href="#contact" class="pill-ghost">Contact Me</a>
+              </div>
+
+              <div class="hero-disciplines hero-enter" style="--d: 350ms" aria-label="Project categories">
+                <button type="button" class="discipline-tag" data-jump-category="product">
+                  Product Advertisements
+                </button>
+                <button type="button" class="discipline-tag" data-jump-category="transformation">
+                  AI Transformation
+                </button>
+                <button type="button" class="discipline-tag" data-jump-category="storytelling">
+                  Animated Storytelling
+                </button>
+                <button type="button" class="discipline-tag" data-jump-category="color">
+                  Color Grading
+                </button>
+              </div>
+            </div>
+
+            <div class="hero-visual portrait-slide-in">
+              <div class="portrait-stage">
+                <div class="portrait-watermark" aria-hidden="true">CREATOR</div>
+                <div class="portrait-halo" aria-hidden="true"></div>
+                <div class="portrait-frame">
+                  <div class="portrait-inner">
+                    <img
+                      id="hero-photo"
+                      src="assets/opt/profile.webp"
+                      srcset="assets/opt/profile-sm.webp 560w, assets/opt/profile.webp 840w"
+                      sizes="(max-width: 560px) 92vw, 420px"
+                      alt="Portrait photo of Shahzad, AI Video Creator and Creative Video Editor"
+                      width="840"
+                      height="963"
+                      decoding="async"
+                      fetchpriority="high"
+                    />
+                    <div class="portrait-tint" aria-hidden="true"></div>
+                    <div class="portrait-hover-reveal" aria-hidden="true">
+                      <span class="portrait-hover-reveal__eyebrow">AI Video Portfolio</span>
+                      <span class="portrait-hover-reveal__name">Shahzad</span>
+                      <span class="portrait-hover-reveal__role">AI Video Creator | Creative Video Editor</span>
+                    </div>
+                  </div>
+                  <div class="portrait-caption">
+                    <div>
+                      <div class="portrait-caption__name">Shahzad</div>
+                      <div class="portrait-caption__sub">
+                        AI Video Creator &amp; Editor
+                      </div>
+                    </div>
+                    <span class="portrait-caption__pill">4 Collections</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Organized Project Categories / Folders -->
+      <section class="section" id="work">
+        <div class="container">
+          <div class="section-header reveal">
+            <div>
+              <span class="eyebrow">
+                <svg class="eyebrow-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2l2.1 6.4L20.8 7l-4.2 5 4.2 5-6.7-1.4L12 22l-2.1-6.4L3.2 17l4.2-5-4.2-5 6.7 1.4Z" />
+                </svg>
+                Organized Collections
+              </span>
+              <h2 class="section-heading">Project Folders</h2>
+              <p class="section-subtitle">
+                Select any folder below to focus on a single category, or browse
+                all four separated collections underneath.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              class="view-all-btn is-active"
+              id="view-all-btn"
+              aria-pressed="true"
+            >
+              <span id="view-all-label">All Folders (9)</span>
+            </button>
+          </div>
+
+          <div
+            class="folders-grid"
+            id="folders-grid"
+            role="tablist"
+            aria-label="Project category folders"
+          ></div>
+
+          <div class="active-folder-bar" id="active-folder-bar" hidden>
+            <div class="active-folder-bar__info">
+              <span class="active-folder-bar__dot" id="active-folder-dot"></span>
+              <span id="active-folder-label">Showing folder</span>
+            </div>
+            <button type="button" class="back-to-folders" id="back-to-folders">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5" />
+                <path d="m11 19-7-7 7-7" />
+              </svg>
+              <span>Show All Folders</span>
+            </button>
+          </div>
+
+          <div class="collections-container" id="collections-container"></div>
+        </div>
+      </section>
+
+      <!-- Tools I Work With -->
+      <section class="section" id="tools">
+        <div class="container">
+          <div class="tools-shell reveal">
+            <div class="tools-header">
+              <span class="eyebrow">
+                <svg class="eyebrow-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2l2.1 6.4L20.8 7l-4.2 5 4.2 5-6.7-1.4L12 22l-2.1-6.4L3.2 17l4.2-5-4.2-5 6.7 1.4Z" />
+                </svg>
+                Creative Stack
+              </span>
+              <h2 class="section-heading">Tools I Work With</h2>
+              <p class="section-subtitle">
+                AI platforms and creative tools supporting video generation,
+                imagery, voice, music, and editing workflows.
+              </p>
+            </div>
+
+            <div class="tools-grid" id="tools-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3D Circular Rotating Image Showcase (X1-X4) — immediately before Introduction / About Me -->
+      <section class="section orbit-section" id="gallery-3d" aria-label="3D rotating visual showcase">
+        <div class="container">
+          <div class="orbit-header reveal">
+            <span class="eyebrow">
+              <svg class="eyebrow-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2l2.1 6.4L20.8 7l-4.2 5 4.2 5-6.7-1.4L12 22l-2.1-6.4L3.2 17l4.2-5-4.2-5 6.7 1.4Z" />
+              </svg>
+              Visual Showcase
+            </span>
+            <h2 class="section-heading">3D Character &amp; Portrait Reel</h2>
+            <p class="section-subtitle">
+              A smooth 3D circular showcase featuring four visual frames. Hover or
+              use the controls below to pause and rotate.
+            </p>
+          </div>
+
+          <div class="orbit-viewport reveal">
+            <div class="orbit-glow" aria-hidden="true"></div>
+            <div class="orbit-floor" aria-hidden="true"></div>
+            <div class="orbit-stage" id="orbit-stage">
+              <div class="orbit-ring" id="orbit-ring"></div>
+            </div>
+          </div>
+
+          <div class="orbit-controls reveal" aria-label="3D showcase controls">
+            <button type="button" class="modal-nav-btn" id="orbit-prev" aria-label="Rotate to previous image">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5" />
+                <path d="m11 19-7-7 7-7" />
+              </svg>
+              <span>Prev</span>
+            </button>
+            <button type="button" class="modal-nav-btn orbit-toggle-btn" id="orbit-toggle" aria-pressed="false">
+              <span id="orbit-toggle-label">Pause Rotation</span>
+            </button>
+            <button type="button" class="modal-nav-btn" id="orbit-next" aria-label="Rotate to next image">
+              <span>Next</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m13 5 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Me -->
+      <section class="section" id="about">
+        <div class="container">
+          <div class="about-grid reveal">
+            <div class="about-left">
+              <span class="eyebrow">
+                <svg class="eyebrow-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2l2.1 6.4L20.8 7l-4.2 5 4.2 5-6.7-1.4L12 22l-2.1-6.4L3.2 17l4.2-5-4.2-5 6.7 1.4Z" />
+                </svg>
+                About Me
+              </span>
+              <h2 class="section-heading">
+                Blending AI Workflows With Visual Storytelling
+              </h2>
+            </div>
+
+            <div>
+              <p class="about-statement" id="about-text">
+                I'm a creative AI video creator focused on producing engaging
+                product advertisements, AI-generated visuals, and storytelling
+                videos. I enjoy exploring new creative workflows and combining AI
+                tools with video editing to turn ideas into visual content.
+              </p>
+
+              <div class="about-pillars">
+                <span class="about-pillar">Product Advertisements</span>
+                <span class="about-pillar">AI-Generated Visuals</span>
+                <span class="about-pillar">Storytelling &amp; Editing</span>
+              </div>
+
+              <div class="about-cta">
+                <a href="#work" class="split-cta">
+                  <span class="split-cta__label">Explore My Work</span>
+                  <span class="split-cta__arrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 12h14" />
+                      <path d="m13 5 7 7-7 7" />
+                    </svg>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scroll-Driven Cinematic Portrait Showcase (Image-2.jpg.jpeg) -->
+      <section class="portrait-scroll" id="spotlight" aria-label="Featured portrait showcase">
+        <div class="portrait-scroll__sticky">
+          <div class="portrait-scroll__backdrop" aria-hidden="true"></div>
+          <div class="portrait-scroll__stage container">
+            <div class="portrait-scroll__glow" id="scroll-portrait-glow" aria-hidden="true"></div>
+
+            <div class="portrait-scroll__copy portrait-scroll__copy--left" id="scroll-copy-left">
+              <span class="eyebrow eyebrow--on-dark">
+                <svg class="eyebrow-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2l2.1 6.4L20.8 7l-4.2 5 4.2 5-6.7-1.4L12 22l-2.1-6.4L3.2 17l4.2-5-4.2-5 6.7 1.4Z" />
+                </svg>
+                Visual Identity
+              </span>
+              <h2 class="portrait-scroll__title">Turning Concepts Into Moving Visuals</h2>
+            </div>
+
+            <figure class="portrait-scroll__card" id="scroll-portrait-card">
+              <img
+                id="secondary-photo"
+                src="assets/opt/portrait-2.webp"
+                alt="Stylish low-angle portrait of Shahzad against a bright blue sky"
+                width="720"
+                height="1280"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="portrait-scroll__vignette" aria-hidden="true"></div>
+            </figure>
+
+            <div class="portrait-scroll__copy portrait-scroll__copy--right" id="scroll-copy-right">
+              <p class="portrait-scroll__caption">
+                Scroll to move through the frame — blending AI generation,
+                cinematic pacing, and creative editing into every project.
+              </p>
+              <span class="portrait-scroll__hint">Shahzad · AI Video Creator</span>
+            </div>
+          </div>
+
+          <div class="portrait-scroll__progress" aria-hidden="true">
+            <span class="portrait-scroll__progress-bar" id="scroll-portrait-bar"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Contact & Footer -->
+    <footer class="contact-section" id="contact">
+      <div class="container">
+        <div class="contact-shell reveal">
+          <div class="contact-top">
+            <div>
+              <span class="eyebrow eyebrow--on-dark">
+                <svg class="eyebrow-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2l2.1 6.4L20.8 7l-4.2 5 4.2 5-6.7-1.4L12 22l-2.1-6.4L3.2 17l4.2-5-4.2-5 6.7 1.4Z" />
+                </svg>
+                Contact
+              </span>
+              <h2 class="contact-heading">Ready To Bring Your Next Idea To Life?</h2>
+              <p class="contact-sub">
+                Get in touch through any of the channels below for video projects
+                or creative collaborations.
+              </p>
+            </div>
+
+            <a
+              href="#contact-cards"
+              id="contact-primary-cta"
+              class="split-cta split-cta--light"
+            >
+              <span class="split-cta__label">Contact Me</span>
+              <span class="split-cta__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14" />
+                  <path d="m13 5 7 7-7 7" />
+                </svg>
+              </span>
+            </a>
+          </div>
+
+          <div class="contact-cards" id="contact-cards"></div>
+
+          <p class="contact-note" id="contact-note">
+            Contact details above are placeholders — share your confirmed email,
+            Instagram, and WhatsApp (or update them in
+            <code>js/portfolio-data.js</code>).
+          </p>
+
+          <div class="footer-bottom">
+            <span class="footer-brand">
+              <img
+                src="assets/sk-logo.svg"
+                alt=""
+                width="22"
+                height="22"
+                loading="lazy"
+                aria-hidden="true"
+              />
+              <span>&copy; 2026 Shahzad. All rights reserved.</span>
+            </span>
+            <nav class="footer-links" aria-label="Footer navigation">
+              <a href="#home">Home</a>
+              <a href="#work">Work</a>
+              <a href="#tools">Tools</a>
+              <a href="#about">About</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Video Player Modal -->
+    <div
+      class="video-modal"
+      id="video-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-labelledby="modal-title"
+    >
+      <div class="modal-dialog">
+        <div class="modal-head">
+          <div class="modal-meta-row">
+            <span class="modal-index" id="modal-index">01</span>
+            <h3 class="modal-title" id="modal-title">Project Title</h3>
+          </div>
+          <button
+            type="button"
+            class="modal-close"
+            id="modal-close"
+            aria-label="Close video viewer"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="modal-player-wrap">
+          <video
+            id="modal-video"
+            class="modal-video"
+            controls
+            playsinline
+            preload="none"
+          ></video>
+        </div>
+
+        <div class="modal-foot">
+          <div class="modal-desc-wrap">
+            <div class="modal-specs" id="modal-specs"></div>
+            <p class="modal-desc" id="modal-desc"></p>
+            <p class="modal-craft" id="modal-craft"></p>
+            <div class="modal-extras" id="modal-extras" hidden></div>
+          </div>
+          <div class="modal-nav">
+            <button type="button" class="modal-nav-btn" id="modal-prev" aria-label="Previous project">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 12H5" />
+                <path d="m11 19-7-7 7-7" />
+              </svg>
+              <span>Prev</span>
+            </button>
+            <button type="button" class="modal-nav-btn" id="modal-next" aria-label="Next project">
+              <span>Next</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14" />
+                <path d="m13 5 7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script defer src="js/portfolio-data.js"></script>
+    <script defer src="js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SK Monogram Logo">
+  <defs>
+    <linearGradient id="sk-bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#17122B" />
+      <stop offset="55%" stop-color="#281C58" />
+      <stop offset="100%" stop-color="#0E0F1A" />
+    </linearGradient>
+    <linearGradient id="sk-accent" x1="20" y1="18" x2="108" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#C4B5FD" />
+      <stop offset="50%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#60A5FA" />
+    </linearGradient>
+    <linearGradient id="sk-rim" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0.2" />
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="122" height="122" rx="30" fill="url(#sk-bg)" stroke="url(#sk-rim)" stroke-width="3" />
+  <!-- Geometric S -->
+  <path
+    d="M58 38H42C34.268 38 28 43.373 28 50C28 56.627 34.268 62 42 62H48C55.732 62 62 67.373 62 74C62 80.627 55.732 86 48 86H30"
+    stroke="url(#sk-accent)"
+    stroke-width="10"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Geometric K -->
+  <path
+    d="M73 36V88"
+    stroke="#F4F6FA"
+    stroke-width="10"
+    stroke-linecap="round"
+  />
+  <path
+    d="M99 38L76 62L101 86"
+    stroke="url(#sk-accent)"
+    stroke-width="10"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>
